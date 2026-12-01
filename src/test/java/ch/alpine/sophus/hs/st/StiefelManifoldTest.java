@@ -79,7 +79,7 @@ class StiefelManifoldTest {
   @ValueSource(ints = { 2, 3, 4, 8 })
   void testSpecialOrth(int n) {
     StiefelManifold stiefelManifold = new StiefelManifold(n, n - 1);
-    Tensor p = Drop.tail(IdentityMatrix.of(n), 1);
+    Tensor p = Drop.TAIL.of(IdentityMatrix.of(n), 1);
     stiefelManifold.isPointQ().require(p);
     TangentSpace exponential = stiefelManifold.tangentSpace(p);
     Tensor vv = RandomVariate.of(ExponentialDistribution.standard(), n - 1, n);

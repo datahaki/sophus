@@ -88,21 +88,21 @@ public class TdGroup extends AbstractLieGroup {
 
   @Override
   public final Tensor neutral(Tensor element) {
-    return Append.of(Drop.tail(element, 1).maps(Scalar::zero), Last.of(element).maps(Scalar::one));
+    return Append.of(Drop.TAIL.of(element, 1).maps(Scalar::zero), Last.of(element).maps(Scalar::one));
   }
 
   @Override
   public final Tensor invert(Tensor t_lambda) {
-    Tensor t = Drop.tail(t_lambda, 1);
+    Tensor t = Drop.TAIL.of(t_lambda, 1);
     Scalar lambda = Last.of(t_lambda);
     return Append.of(t.divide(lambda.negate()), lambda.reciprocal());
   }
 
   @Override
   public final Tensor combine(Tensor element1, Tensor element2) {
-    Tensor t1 = Drop.tail(element1, 1);
+    Tensor t1 = Drop.TAIL.of(element1, 1);
     Scalar lambda1 = Last.of(element1);
-    Tensor t2 = Drop.tail(element2, 1);
+    Tensor t2 = Drop.TAIL.of(element2, 1);
     Scalar lambda2 = Last.of(element2);
     return Append.of( //
         t1.multiply(lambda2).add(t2), //
@@ -111,9 +111,9 @@ public class TdGroup extends AbstractLieGroup {
 
   @Override
   public final Tensor adjoint(Tensor t_lambda, Tensor dt_dlambda) {
-    Tensor t = Drop.tail(t_lambda, 1);
+    Tensor t = Drop.TAIL.of(t_lambda, 1);
     Scalar lambda = Sign.requirePositive(Last.of(t_lambda));
-    Tensor dt = Drop.tail(dt_dlambda, 1);
+    Tensor dt = Drop.TAIL.of(dt_dlambda, 1);
     Scalar dlambda = Last.of(dt_dlambda);
     return Append.of(t.multiply(dlambda).add(dt).divide(lambda), dlambda);
   }

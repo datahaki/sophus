@@ -52,7 +52,7 @@ public class HTangentSpace implements TangentSpace, Serializable {
     Scalar vn = pw.toNorm(vx);
     Tensor v = pw.toTangent(vx);
     Tensor exp = p_h.multiply(Cosh.FUNCTION.apply(vn)).add(v.multiply(Sinhc.FUNCTION.apply(vn)));
-    return Drop.tail(exp, 1);
+    return Drop.TAIL.of(exp, 1);
   }
 
   @Override // from Exponential
@@ -62,7 +62,7 @@ public class HTangentSpace implements TangentSpace, Serializable {
     Scalar cosh_d = _cosh_d(y);
     Scalar angle = ArcCosh.FUNCTION.apply(cosh_d);
     Tensor log = y.subtract(p_h.multiply(cosh_d)).divide(Sinhc.FUNCTION.apply(angle));
-    return Drop.tail(log, 1);
+    return Drop.TAIL.of(log, 1);
   }
 
   @Override // from Exponential

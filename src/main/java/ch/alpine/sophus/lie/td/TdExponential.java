@@ -24,7 +24,7 @@ enum TdExponential implements LieExponential {
 
   @Override // from Exponential
   public Tensor exp(Tensor dt_dlambda) {
-    Tensor dt = Drop.tail(dt_dlambda, 1);
+    Tensor dt = Drop.TAIL.of(dt_dlambda, 1);
     Scalar dl = Last.of(dt_dlambda);
     return Append.of( //
         dt.multiply(Expc.FUNCTION.apply(dl)), //
@@ -37,7 +37,7 @@ enum TdExponential implements LieExponential {
     Scalar log_l = Log.FUNCTION.apply(lambda);
     return Append.of( //
         /* there is a typo in Reference 1 (!) */
-        Drop.tail(t_lambda, 1).multiply(Logc.FUNCTION.apply(lambda)), //
+        Drop.TAIL.of(t_lambda, 1).multiply(Logc.FUNCTION.apply(lambda)), //
         log_l);
   }
 
@@ -48,7 +48,7 @@ enum TdExponential implements LieExponential {
 
   @Override // from LieExponential
   public Tensor gl_representation(Tensor dt_dlambda) {
-    Tensor dt = Drop.tail(dt_dlambda, 1);
+    Tensor dt = Drop.TAIL.of(dt_dlambda, 1);
     int n = dt.length();
     Scalar dl = Last.of(dt_dlambda);
     return ArrayFlatten.of(new Tensor[][] { //

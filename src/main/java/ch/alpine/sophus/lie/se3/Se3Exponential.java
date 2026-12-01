@@ -24,7 +24,7 @@ public enum Se3Exponential implements LieExponential {
   @Override // from Exponential
   public Tensor exp(Tensor v) {
     MatrixQ.requireSize(v, 4, 4);
-    Tensor u = Drop.tail(v.get(Tensor.ALL, 3), 1); // translation
+    Tensor u = Drop.TAIL.of(v.get(Tensor.ALL, 3), 1); // translation
     Tensor w = So3Exponential.vectorize(v);
     Scalar theta = Vector2Norm.of(w);
     Tensor wx = Cross.skew3(w);
