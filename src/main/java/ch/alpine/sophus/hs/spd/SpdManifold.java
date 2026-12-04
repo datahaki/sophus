@@ -10,11 +10,9 @@ import ch.alpine.sophus.bm.IterativeBiinvariantMean;
 import ch.alpine.sophus.hs.HomogeneousSpace;
 import ch.alpine.sophus.hs.HsTransport;
 import ch.alpine.tensor.RealScalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.chq.MemberQ;
-import ch.alpine.tensor.ext.Int;
 import ch.alpine.tensor.lie.Symmetrize;
 import ch.alpine.tensor.mat.ConjugateTranspose;
 import ch.alpine.tensor.mat.PositiveDefiniteMatrixQ;
@@ -23,6 +21,7 @@ import ch.alpine.tensor.mat.ev.Eigensystem;
 import ch.alpine.tensor.mat.ex.MatrixSqrt;
 import ch.alpine.tensor.mat.re.LinearSolve;
 import ch.alpine.tensor.red.Max;
+import ch.alpine.tensor.red.Times;
 import ch.alpine.tensor.sca.Chop;
 
 /** Sym+(n) == GL+(n)/SO(n)
@@ -109,9 +108,7 @@ public class SpdManifold implements HomogeneousSpace, MetricManifold, Serializab
     // the implementation is very inefficient because of diagonal matrix
     // ... also the inverse of eigensystem.vectors() is ConjugateTranspose !?
     // return BasisTransform.ofMatrix(DiagonalMatrix.with(vector), v);
-    Int i = new Int();
-    Tensor scaled = Slash.of(v, row -> row.multiply(vector.Get(i.getAndIncrement())));
-    return ConjugateTranspose.of(eigensystem.vectors()).dot(scaled);
+    return ConjugateTranspose.of(eigensystem.vectors()).dot(Times.of(vector, v));
   }
 
   @Override

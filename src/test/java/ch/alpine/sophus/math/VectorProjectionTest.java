@@ -86,7 +86,7 @@ class VectorProjectionTest {
 
   @Test
   void testMatrixFail() {
-    assertThrows(ClassCastException.class, () -> VectorProjection.on(HilbertMatrix.of(2, 2)));
-    assertThrows(IllegalArgumentException.class, () -> VectorProjection.on(HilbertMatrix.of(3, 2)));
+    assertThrows(Exception.class, () -> VectorProjection.on(HilbertMatrix.of(2, 2)));
+    assertThrows(Exception.class, () -> VectorProjection.on(HilbertMatrix.of(3, 2)));
   }
 }

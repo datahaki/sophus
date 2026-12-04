@@ -18,6 +18,7 @@ public enum WeightedGeometricMean implements BiinvariantMean {
     Int i = new Int();
     return sequence.stream() //
         .map(point -> point.maps(Power.withExponent(weights.Get(i.getAndIncrement())))) //
-        .reduce(Times::of).orElseThrow();
+        .reduce(Times::of) //
+        .orElseThrow();
   }
 }
