@@ -11,8 +11,8 @@ import org.junit.jupiter.api.Test;
 import ch.alpine.sophus.lie.LieGroup;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.chq.ExactTensorQ;
@@ -149,7 +149,7 @@ class Se2CoveringGroupTest {
   }
 
   private static Tensor adjoint(LieGroup lieGroup, Tensor p) {
-    return Slash.of(IdentityMatrix.of(3), lieGroup.adjoint(p));
+    return TensorMap.of(lieGroup.adjoint(p), IdentityMatrix.of(3));
   }
 
   @Test

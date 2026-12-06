@@ -1,8 +1,8 @@
 // code by jph
 package ch.alpine.sophus.lie;
 
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.alg.Transpose;
 
 /** Ad[X * Y] == Ad[X] . Ad[Y] */
@@ -16,6 +16,6 @@ public class Adjoint {
   }
 
   public Tensor matrix(Tensor tensor) {
-    return Transpose.of(Slash.of(vectors, lieGroup.adjoint(tensor)));
+    return Transpose.of(TensorMap.of(lieGroup.adjoint(tensor), vectors));
   }
 }

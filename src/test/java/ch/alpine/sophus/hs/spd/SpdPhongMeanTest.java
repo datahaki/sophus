@@ -14,7 +14,6 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.ext.ArgMax;
 import ch.alpine.tensor.mat.DiagonalMatrix;
 import ch.alpine.tensor.mat.Tolerance;
@@ -58,7 +57,7 @@ class SpdPhongMeanTest {
     SpdManifold.INSTANCE.isPointQ().require(m1);
     Tensor m2 = SpdPhongMean.INSTANCE.mean(Tensors.of(p, q), Tensors.vector(0.5, 0.5));
     SpdManifold.INSTANCE.isPointQ().require(m2);
-    Tensor m3 = GeometricMean.of(Unprotect.byRef(p, q));
+    Tensor m3 = GeometricMean.of(Tensors.byRef(p, q));
     // SpdMemberQ.INSTANCE.require(m3);
     // System.out.println(Pretty.of(m1.map(Round._3)));
     // System.out.println(Pretty.of(m2.map(Round._3)));
@@ -72,7 +71,7 @@ class SpdPhongMeanTest {
     Tensor q = DiagonalMatrix.of(3, 0.1);
     SpdManifold.INSTANCE.isPointQ().require(q);
     Tensor m = SpdManifold.INSTANCE.midpoint(p, q);
-    Tensor s = GeometricMean.of(Unprotect.byRef(p, q));
+    Tensor s = GeometricMean.of(Tensors.byRef(p, q));
     Tolerance.CHOP.requireClose(m, s);
   }
 
@@ -83,7 +82,7 @@ class SpdPhongMeanTest {
     Tensor q = DiagonalMatrix.of(3, 0.1);
     SpdManifold.INSTANCE.isPointQ().require(q);
     Tensor weights = Tensors.vector(0.4, 0.6);
-    Tensor sequence = Unprotect.byRef(p, q);
+    Tensor sequence = Tensors.byRef(p, q);
     Tensor m1 = SpdManifold.INSTANCE.biinvariantMean().mean(sequence, weights);
     // Tensor m1 = SpdManifold.INSTANCE.midpoint(p, q);
     Tensor m2 = WeightedGeometricMean.INSTANCE.mean(sequence, weights);

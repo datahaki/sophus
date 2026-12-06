@@ -3,7 +3,7 @@ package ch.alpine.sophus.lie.se3;
 
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
+import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.ConstantArray;
 import ch.alpine.tensor.alg.Transpose;
 import ch.alpine.tensor.alg.UnitVector;
@@ -25,7 +25,7 @@ public enum Se3Matrix {
   public static Tensor of(Tensor R, Tensor t) {
     MatrixQ.requireSize(R, 3, 3);
     VectorQ.requireLength(t, 3);
-    return Unprotect.byRef( //
+    return Tensors.byRef( //
         R.get(0).append(t.Get(0)), //
         R.get(1).append(t.Get(1)), //
         R.get(2).append(t.Get(2)), //
@@ -33,7 +33,7 @@ public enum Se3Matrix {
   }
 
   public static Tensor ofT(Tensor R, Tensor t) {
-    return Unprotect.byRef( //
+    return Tensors.byRef( //
         R.get(0).append(t.Get(0)), //
         R.get(1).append(t.Get(1)), //
         R.get(2).append(t.Get(2)), //
