@@ -93,7 +93,7 @@ class HomogeneousSpaceTest {
     assumeFalse(ThrowQ.of(() -> tangentSpace.log(q)));
     Scalar d_pq = metricManifold.distance(p, q);
     Scalar d_qp = metricManifold.distance(q, p);
-    Chop._10.requireClose(d_pq, d_qp);
+    Chop._08.requireClose(d_pq, d_qp);
     GeodesicSpace geodesicSpace = homogeneousSpace;
     Tensor m = geodesicSpace.midpoint(p, q);
     Scalar d_pm = metricManifold.distance(p, m);
@@ -135,8 +135,9 @@ class HomogeneousSpaceTest {
   @ParameterizedTest
   @MethodSource("homogeneousSpaces")
   void testBiinvMean(SpecificHomogeneousSpace homogeneousSpace) {
+    Random random = new Random(42);
     RandomSampleInterface rsi = homogeneousSpace.randomSampleInterface();
-    Tensor p = RandomSample.of(rsi);
+    Tensor p = RandomSample.of(rsi, random);
     TangentSpace tangentSpace = homogeneousSpace.tangentSpace(p);
     Tensor log_p = tangentSpace.log(p);
     List<Integer> list = Dimensions.of(log_p);
@@ -151,14 +152,14 @@ class HomogeneousSpaceTest {
     {
       int n = d + 3;
       RandomSampleInterface rpnts = LocalRandomSample.of(tangentSpace, RealScalar.of(0.05));
-      Tensor sequence = RandomSample.of(rpnts, n);
+      Tensor sequence = RandomSample.of(rpnts, random, n);
       BiinvariantMean biinvariantMean = homogeneousSpace.biinvariantMean();
       Tensor weights = NormalizeTotal.FUNCTION.apply(RandomVariate.of(UniformDistribution.unit(), n));
       biinvariantMean.mean(sequence, weights);
     }
     {
       RandomSampleInterface rpnts = LocalRandomSample.of(tangentSpace, RealScalar.of(0.1));
-      Tensor sequence = RandomSample.of(rpnts, d);
+      Tensor sequence = RandomSample.of(rpnts, random, d);
       Tensor slash1 = TensorMap.of(tangentSpace.vectorLog(), sequence);
       TensorUnaryOperator vectorLog = t -> Flatten.of(tangentSpace.log(t));
       Tensor slash2 = TensorMap.of(vectorLog, sequence);

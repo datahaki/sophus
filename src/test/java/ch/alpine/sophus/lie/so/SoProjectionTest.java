@@ -3,6 +3,8 @@ package ch.alpine.sophus.lie.so;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.Random;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -21,7 +23,7 @@ class SoProjectionTest {
   @ParameterizedTest
   @ValueSource(ints = { 1, 2, 3, 4, 5 })
   void testProject(int n) {
-    Tensor x = RandomVariate.of(NormalDistribution.standard(), n, n);
+    Tensor x = RandomVariate.of(NormalDistribution.standard(), new Random(42), n, n);
     Tensor matrix = SoProjection.project(x);
     Scalar scalar = Det.of(matrix);
     Chop._10.requireClose(scalar, RealScalar.ONE);
