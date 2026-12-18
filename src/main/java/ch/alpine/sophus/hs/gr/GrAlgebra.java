@@ -1,12 +1,12 @@
 // code by jph
 package ch.alpine.sophus.hs.gr;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.sophus.hs.HsAlgebra;
 import ch.alpine.sophus.lie.MatrixAlgebra;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Array;
-import ch.alpine.tensor.ext.PackageTestAccess;
 
 public enum GrAlgebra {
   ;

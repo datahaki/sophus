@@ -1,9 +1,9 @@
 // code by jph
 package ch.alpine.sophus.math;
 
+import ch.alpine.extern.Int;
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Int;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.mat.SquareMatrixQ;
 
 /** extracts entries on diagonal and above */

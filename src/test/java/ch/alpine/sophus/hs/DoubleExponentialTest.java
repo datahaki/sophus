@@ -3,12 +3,12 @@ package ch.alpine.sophus.hs;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.Serialization;
 import ch.alpine.sophus.hs.DoubleExponential.DoubleExponentialPoint;
 import ch.alpine.sophus.hs.s.SnManifold;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.UnitVector;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.ext.Serialization;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.num.Pi;
 

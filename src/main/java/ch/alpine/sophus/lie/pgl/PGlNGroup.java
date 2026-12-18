@@ -1,7 +1,7 @@
 // code by jph
 package ch.alpine.sophus.lie.pgl;
 
-import ch.alpine.tensor.ext.Integers;
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.io.MathematicaFormat;
 
 public class PGlNGroup extends PGlGroup {

@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.sophus.lie;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
@@ -9,7 +10,6 @@ import ch.alpine.tensor.alg.Transpose;
 import ch.alpine.tensor.api.TensorBinaryOperator;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.chq.ZeroDefectArrayQ;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.lie.JacobiIdentity;
 import ch.alpine.tensor.mat.Tolerance;

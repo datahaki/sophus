@@ -1,9 +1,9 @@
 // code by jph
 package ch.alpine.sophus.hs.gr;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophus.hs.SpecificHomogeneousSpace;
 import ch.alpine.tensor.alg.Array;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.pdf.ConstantRandomSample;
 import ch.alpine.tensor.pdf.RandomSampleInterface;

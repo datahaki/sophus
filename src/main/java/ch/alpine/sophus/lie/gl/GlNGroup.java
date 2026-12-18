@@ -1,8 +1,8 @@
 // code by jph
 package ch.alpine.sophus.lie.gl;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophus.lie.SpecificLieGroup;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.mat.ex.MatrixExp;
 import ch.alpine.tensor.pdf.RandomSampleInterface;

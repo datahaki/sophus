@@ -1,12 +1,12 @@
 // code by jph
 package ch.alpine.sophus.lie.se3;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.num.Boole;
 import ch.alpine.tensor.sca.Chop;
 import ch.alpine.tensor.sca.N;

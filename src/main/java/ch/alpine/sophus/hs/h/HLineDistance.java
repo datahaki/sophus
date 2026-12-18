@@ -3,6 +3,7 @@ package ch.alpine.sophus.hs.h;
 
 import java.io.Serializable;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophus.api.LineDistance;
 import ch.alpine.sophus.api.TensorDistance;
 import ch.alpine.tensor.RealScalar;
@@ -11,7 +12,6 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.mat.NullSpace;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.nrm.Vector2Norm;

@@ -1,11 +1,11 @@
 // code by jph
 package ch.alpine.sophus.lie.se;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophus.lie.LieExponential;
 import ch.alpine.sophus.lie.SpecificLieGroup;
 import ch.alpine.sophus.lie.se3.Se3Exponential;
 import ch.alpine.tensor.chq.MemberQ;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.pdf.RandomSampleInterface;
 

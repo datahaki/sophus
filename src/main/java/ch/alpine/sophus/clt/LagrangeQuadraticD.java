@@ -1,13 +1,13 @@
 // code by jph
 package ch.alpine.sophus.clt;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.itp.LinearBinaryAverage;
 import ch.alpine.tensor.red.Max;
 import ch.alpine.tensor.sca.Abs;

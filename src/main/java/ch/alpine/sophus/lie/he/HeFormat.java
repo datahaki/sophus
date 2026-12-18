@@ -3,13 +3,13 @@ package ch.alpine.sophus.lie.he;
 
 import java.io.Serializable;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Join;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.alg.VectorQ;
-import ch.alpine.tensor.ext.Integers;
 
 /** class used for group elements as well as algebra elements */
 record HeFormat(Tensor x, Tensor y, Scalar z) implements Serializable {

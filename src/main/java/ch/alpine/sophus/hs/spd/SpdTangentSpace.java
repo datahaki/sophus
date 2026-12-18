@@ -3,6 +3,7 @@ package ch.alpine.sophus.hs.spd;
 
 import java.io.Serializable;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.sophus.api.TangentSpace;
 import ch.alpine.sophus.math.UpperVectorize;
 import ch.alpine.tensor.Rational;
@@ -12,7 +13,6 @@ import ch.alpine.tensor.alg.BasisTransform;
 import ch.alpine.tensor.alg.Transpose;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.chq.ZeroDefectArrayQ;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.lie.Symmetrize;
 import ch.alpine.tensor.mat.ex.MatrixExp;
 import ch.alpine.tensor.mat.ex.MatrixLog;

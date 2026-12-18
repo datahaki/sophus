@@ -4,8 +4,8 @@ package ch.alpine.sophus.lie.he;
 import java.io.Serializable;
 import java.util.random.RandomGenerator;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.RandomSampleInterface;
 import ch.alpine.tensor.pdf.RandomVariate;

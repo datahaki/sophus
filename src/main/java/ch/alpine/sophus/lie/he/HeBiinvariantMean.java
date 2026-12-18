@@ -1,10 +1,10 @@
 // code by jph
 package ch.alpine.sophus.lie.he;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.sophus.bm.BiinvariantMean;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.PackageTestAccess;
 
 public enum HeBiinvariantMean implements BiinvariantMean {
   INSTANCE;

@@ -1,8 +1,8 @@
 // code by jph
 package ch.alpine.sophus.lie.so;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophus.lie.SpecificLieGroup;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.lie.rot.RotationMatrix;
 import ch.alpine.tensor.mat.qr.QRDecomposition;

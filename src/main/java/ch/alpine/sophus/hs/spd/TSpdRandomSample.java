@@ -4,10 +4,10 @@ package ch.alpine.sophus.hs.spd;
 import java.io.Serializable;
 import java.util.random.RandomGenerator;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.ConstantArray;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.mat.UpperEvaluation;
 import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.RandomSampleInterface;

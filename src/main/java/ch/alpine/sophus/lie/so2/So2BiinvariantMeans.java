@@ -1,12 +1,12 @@
 // code by jph
 package ch.alpine.sophus.lie.so2;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.sophus.bm.BiinvariantMean;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Throw;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.lie.rot.AngleVector;
 import ch.alpine.tensor.num.Pi;
 import ch.alpine.tensor.red.MinMax;

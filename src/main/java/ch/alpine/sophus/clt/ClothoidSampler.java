@@ -1,13 +1,13 @@
 // code by jph
 package ch.alpine.sophus.clt;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.DoubleScalar;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.alg.UnitVector;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.pdf.InverseCDF;
 import ch.alpine.tensor.pdf.c.EqualizingDistribution;

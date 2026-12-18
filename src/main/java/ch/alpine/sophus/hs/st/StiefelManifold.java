@@ -1,8 +1,8 @@
 // code by jph
 package ch.alpine.sophus.hs.st;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophus.hs.SpecificHomogeneousSpace;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.mat.OrthogonalMatrixQ;
 import ch.alpine.tensor.pdf.RandomSampleInterface;

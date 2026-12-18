@@ -1,11 +1,11 @@
 // code by jph
 package ch.alpine.sophus.lie.he;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophus.api.VectorEncodingMarker;
 import ch.alpine.tensor.alg.VectorQ;
 import ch.alpine.tensor.chq.MemberQ;
 import ch.alpine.tensor.chq.ZeroDefectArrayQ;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.pdf.RandomSampleInterface;
 import ch.alpine.tensor.pdf.RandomVariate;

@@ -1,12 +1,12 @@
 // code by jph
 package ch.alpine.sophus.hs.spd;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.sophus.api.TensorMetric;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.mat.SymmetricMatrixQ;
 import ch.alpine.tensor.mat.re.Det;
 import ch.alpine.tensor.mat.re.Inverse;

@@ -3,7 +3,7 @@ package ch.alpine.sophus.clt;
 
 import org.junit.jupiter.api.Test;
 
-import ch.alpine.tensor.ext.Serialization;
+import ch.alpine.extern.Serialization;
 
 class ClothoidEmitTest {
   @Test

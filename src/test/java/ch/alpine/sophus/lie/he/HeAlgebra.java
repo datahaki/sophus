@@ -3,12 +3,12 @@ package ch.alpine.sophus.lie.he;
 
 import java.io.Serializable;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophus.lie.LieAlgebra;
 import ch.alpine.sophus.lie.MatrixAlgebra;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Array;
-import ch.alpine.tensor.ext.Integers;
 
 public class HeAlgebra implements LieAlgebra, Serializable {
   private final MatrixAlgebra matrixAlgebra;

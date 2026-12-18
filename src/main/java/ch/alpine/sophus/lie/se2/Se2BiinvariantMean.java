@@ -3,11 +3,11 @@ package ch.alpine.sophus.lie.se2;
 
 import java.io.Serializable;
 
+import ch.alpine.extern.Int;
 import ch.alpine.sophus.bm.BiinvariantMean;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.ext.Int;
 
 /** no restrictions on input points from Covering SE(2), albeit isolated singularities exists
  * 

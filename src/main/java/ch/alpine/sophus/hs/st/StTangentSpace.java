@@ -4,6 +4,7 @@ package ch.alpine.sophus.hs.st;
 import java.io.Serializable;
 import java.util.List;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sophus.api.TangentSpace;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -11,7 +12,6 @@ import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.ArrayFlatten;
 import ch.alpine.tensor.alg.Join;
 import ch.alpine.tensor.alg.Transpose;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.lie.TensorWedge;
 import ch.alpine.tensor.mat.AntisymmetricMatrixQ;
 import ch.alpine.tensor.mat.MatrixDotTranspose;

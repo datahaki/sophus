@@ -3,9 +3,9 @@ package ch.alpine.sophus.lie.sp;
 
 import java.io.Serializable;
 
+import ch.alpine.extern.Cache;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Cache;
 import ch.alpine.tensor.spa.SparseArray;
 
 public class SymplecticForm implements Serializable {

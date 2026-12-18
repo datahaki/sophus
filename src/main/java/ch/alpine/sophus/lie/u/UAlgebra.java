@@ -3,13 +3,13 @@ package ch.alpine.sophus.lie.u;
 
 import java.io.Serializable;
 
+import ch.alpine.extern.Cache;
 import ch.alpine.sophus.lie.LieAlgebra;
 import ch.alpine.sophus.lie.MatrixAlgebra;
 import ch.alpine.tensor.Complex;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Array;
-import ch.alpine.tensor.ext.Cache;
 
 public class UAlgebra implements LieAlgebra, Serializable {
   private static final Cache<Integer, LieAlgebra> CACHE = Cache.of(UAlgebra::new, 8);

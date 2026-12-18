@@ -1,8 +1,8 @@
 // code by jph
 package ch.alpine.sophus.bm;
 
+import ch.alpine.extern.ArgMax;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.ArgMax;
 
 /** serves as initial guess at begin of fix point iteration that
  * converges to exact mean.

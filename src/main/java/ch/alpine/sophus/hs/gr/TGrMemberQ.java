@@ -1,11 +1,11 @@
 // code by jph
 package ch.alpine.sophus.hs.gr;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.sophus.lie.MatrixBracket;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Join;
 import ch.alpine.tensor.chq.ZeroDefectSquareMatrixQ;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.lie.Symmetrize;
 import ch.alpine.tensor.mat.HermitianMatrixQ;
 import ch.alpine.tensor.sca.Chop;
