@@ -10,6 +10,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.VectorQ;
+import ch.alpine.tensor.chq.AffineVectorQ;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.sca.Abs;
 

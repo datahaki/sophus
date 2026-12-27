@@ -1,9 +1,8 @@
 // code by ob
 package ch.alpine.sophus.bm;
 
-import java.util.Optional;
-
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.chq.AffineVectorQ;
 import ch.alpine.tensor.itp.BinaryAverage;
 
 /** Reference:
@@ -49,15 +48,4 @@ public interface BiinvariantMean {
    * @implSpec implementations are not required to check for affinity of the weights vector
    * @see AffineVectorQ */
   Tensor mean(Tensor sequence, Tensor weights);
-
-  /** @param sequence
-   * @param weights
-   * @return */
-  default Optional<Tensor> optional(Tensor sequence, Tensor weights) {
-    try {
-      return Optional.of(mean(sequence, weights));
-    } catch (Exception exception) {
-      return Optional.empty();
-    }
-  }
 }

@@ -1,10 +1,10 @@
 // code by ob, jph
 package ch.alpine.sophus.lie.se2;
 
-import ch.alpine.sophus.bm.AffineVectorQ;
 import ch.alpine.sophus.bm.BiinvariantMean;
 import ch.alpine.sophus.lie.so2.So2BiinvariantMeans;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.chq.AffineVectorQ;
 
 /** Biinvariant mean for a sequence of points in SE(2), which is the solution to
  * the barycentric equation.

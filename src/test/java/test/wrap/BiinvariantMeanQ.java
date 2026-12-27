@@ -1,11 +1,11 @@
 // code by jph
 package test.wrap;
 
-import ch.alpine.sophus.bm.AffineVectorQ;
 import ch.alpine.sophus.bm.BiinvariantMean;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.api.TensorUnaryOperator;
+import ch.alpine.tensor.chq.AffineVectorQ;
 import ch.alpine.tensor.lie.Permutations;
 import ch.alpine.tensor.pdf.Permute;
 import ch.alpine.tensor.sca.Chop;

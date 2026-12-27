@@ -2,9 +2,9 @@
 package ch.alpine.sophus.hs.spd;
 
 import ch.alpine.extern.Int;
-import ch.alpine.sophus.bm.AffineVectorQ;
 import ch.alpine.sophus.bm.BiinvariantMean;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.chq.AffineVectorQ;
 import ch.alpine.tensor.red.Times;
 import ch.alpine.tensor.sca.pow.Power;
 

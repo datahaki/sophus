@@ -2,7 +2,6 @@
 package ch.alpine.sophus.lie.sc;
 
 import ch.alpine.sophus.api.Exponential;
-import ch.alpine.sophus.bm.AffineVectorQ;
 import ch.alpine.sophus.bm.BiinvariantMean;
 import ch.alpine.sophus.lie.AbstractLieGroup;
 import ch.alpine.sophus.lie.LieExponential;
@@ -11,6 +10,7 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.VectorQ;
+import ch.alpine.tensor.chq.AffineVectorQ;
 import ch.alpine.tensor.chq.MemberQ;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.red.Times;
