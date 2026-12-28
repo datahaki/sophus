@@ -265,8 +265,8 @@ class Se2CoveringGroupTest {
     Se2CoveringGroup.INSTANCE.combine(g, Se2CoveringGroup.INSTANCE.lieExponential().exp(x.multiply(h)));
     // Tensor nu = gexphx.divide(h);
     // Tensor dL = se2CoveringGroupElement.dL(x);
-    // System.out.println(nu);
-    // System.out.println(dL);
+    // IO.println(nu);
+    // IO.println(dL);
   }
 
   @Test

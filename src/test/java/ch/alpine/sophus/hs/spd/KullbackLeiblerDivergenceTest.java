@@ -24,7 +24,7 @@ class KullbackLeiblerDivergenceTest {
         Det.of(LinearSolve.of(q, p)));
     Scalar r1 = KullbackLeiblerDivergence.between(p, q);
     Scalar r2 = KullbackLeiblerDivergence.INSTANCE.distance(p, q);
-    // System.out.println(r1);
-    // System.out.println(r2);
+    // IO.println(r1);
+    // IO.println(r2);
   }
 }

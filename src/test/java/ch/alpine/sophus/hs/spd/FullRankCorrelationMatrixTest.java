@@ -34,7 +34,7 @@ class FullRankCorrelationMatrixTest {
       Tensor frc2 = FullRankCorrelationMatrix.fromSpd(RandomSample.of(spdRandomSample));
       Tensor log = new SpdTangentSpace(frc1).log(frc2);
       log.maps(Scalar::zero);
-      // System.out.println(Pretty.of(log.map(Round._2)));
+      // IO.println(Pretty.of(log.map(Round._2)));
     }
   }
 
@@ -46,7 +46,7 @@ class FullRankCorrelationMatrixTest {
       Tensor frc2 = FullRankCorrelationMatrix.fromSpd(RandomSample.of(spdRandomSample));
       Tensor log = new SpdTangentSpace(frc1).log(frc2);
       log.maps(Scalar::zero);
-      // System.out.println(Pretty.of(log.map(Round._2)));
+      // IO.println(Pretty.of(log.map(Round._2)));
     }
   }
 }

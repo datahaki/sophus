@@ -59,8 +59,8 @@ class SpdPhongMeanTest {
     SpdManifold.INSTANCE.isPointQ().require(m2);
     Tensor m3 = GeometricMean.of(Tensors.byRef(p, q));
     // SpdMemberQ.INSTANCE.require(m3);
-    // System.out.println(Pretty.of(m1.map(Round._3)));
-    // System.out.println(Pretty.of(m2.map(Round._3)));
+    // IO.println(Pretty.of(m1.map(Round._3)));
+    // IO.println(Pretty.of(m2.map(Round._3)));
     m1.add(m3);
   }
 
@@ -87,7 +87,7 @@ class SpdPhongMeanTest {
     // Tensor m1 = SpdManifold.INSTANCE.midpoint(p, q);
     Tensor m2 = WeightedGeometricMean.INSTANCE.mean(sequence, weights);
     Tolerance.CHOP.requireClose(m1, m2);
-    // System.out.println(Pretty.of(m1.map(Round._3)));
-    // System.out.println(Pretty.of(m2.map(Round._3)));
+    // IO.println(Pretty.of(m1.map(Round._3)));
+    // IO.println(Pretty.of(m2.map(Round._3)));
   }
 }

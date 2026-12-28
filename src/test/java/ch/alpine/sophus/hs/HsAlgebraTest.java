@@ -78,7 +78,7 @@ class HsAlgebraTest {
     Tensor ad = MatrixAlgebra.of(So3Group.INSTANCE).ad();
     HsAlgebra hsAlgebra = new HsAlgebra(ad, 2, 6);
     Tensor res = hsAlgebra.action(g, m);
-    // System.out.println(res);
+    // IO.println(res);
     Chop._03.requireClose(res, Tensors.vector(0.1, 0.2));
     Tensor p = UnitVector.of(3, 2);
     Tensor rotation = So3Exponential.vectorExp(g);
@@ -161,8 +161,8 @@ class HsAlgebraTest {
     RandomGenerator randomGenerator = new Random(1);
     for (HsAlgebra hsAlgebra : HS_ALGEBRAS) {
       if (hsAlgebra.isHTrivial()) {
-        // System.out.println("HERE");
-        // System.out.println(hsAlgebra.ad());
+        // IO.println("HERE");
+        // IO.println(hsAlgebra.ad());
         Tensor g = RandomVariate.of(distribution, randomGenerator, hsAlgebra.dimG()).divide(RealScalar.of(200));
         Tensor ghinv = g.negate();
         IntStream.range(0, hsAlgebra.dimM()).forEach(i -> ghinv.set(Scalar::zero, i));
