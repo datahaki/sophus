@@ -30,13 +30,13 @@ class So2MetricTest {
 
   @Test
   void testNegative() {
-    Scalar err = So2Metric.INSTANCE.distance(RealScalar.ONE.negate(), RealScalar.of(2).negate());
+    Scalar err = So2Metric.INSTANCE.distance(RealScalar.MINUS_ONE, RealScalar.of(2).negate());
     assertEquals(RealScalar.ONE, err);
   }
 
   @Test
   void testMixed1() {
-    Scalar err = So2Metric.INSTANCE.distance(RealScalar.ONE.negate(), RealScalar.ONE);
+    Scalar err = So2Metric.INSTANCE.distance(RealScalar.MINUS_ONE, RealScalar.ONE);
     assertEquals(RealScalar.of(2), err);
   }
 

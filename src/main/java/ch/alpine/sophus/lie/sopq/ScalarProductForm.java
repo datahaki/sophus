@@ -14,6 +14,6 @@ enum ScalarProductForm {
   public static Tensor of(int p, int q) {
     return DiagonalMatrix.sparse(Tensors.vector(i -> i < p //
         ? RealScalar.ONE
-        : RealScalar.ONE.negate(), p + q));
+        : RealScalar.MINUS_ONE, p + q));
   }
 }

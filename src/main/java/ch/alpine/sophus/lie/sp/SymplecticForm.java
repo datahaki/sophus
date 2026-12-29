@@ -16,7 +16,7 @@ public class SymplecticForm implements Serializable {
     Tensor omega = SparseArray.of(RealScalar.ZERO, 2 * n, 2 * n);
     for (int k = 0; k < n; ++k) {
       omega.set(RealScalar.ONE, k, n + k);
-      omega.set(RealScalar.ONE.negate(), n + k, k);
+      omega.set(RealScalar.MINUS_ONE, n + k, k);
     }
     return omega;
   }

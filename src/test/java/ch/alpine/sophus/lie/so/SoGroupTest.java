@@ -72,7 +72,7 @@ class SoGroupTest {
   @Test
   void testDet1() {
     Tensor nondet = DiagonalMatrix.of(1, 1, -1);
-    assertEquals(Det.of(nondet), RealScalar.ONE.negate());
+    assertEquals(Det.of(nondet), RealScalar.MINUS_ONE);
     assertFalse(SoGroup.INSTANCE.isPointQ().test(nondet));
   }
 

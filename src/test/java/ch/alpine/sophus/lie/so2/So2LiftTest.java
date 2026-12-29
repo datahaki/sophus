@@ -25,6 +25,6 @@ class So2LiftTest {
   @Test
   void testInstance() {
     So2Lift so2Lift = new So2Lift();
-    assertEquals(so2Lift.apply(RealScalar.of(-1)), RealScalar.of(-1));
+    assertEquals(so2Lift.apply(RealScalar.MINUS_ONE), RealScalar.MINUS_ONE);
   }
 }

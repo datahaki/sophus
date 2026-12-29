@@ -38,7 +38,7 @@ public class UAlgebra implements LieAlgebra, Serializable {
     for (int i = 0; i < n; ++i)
       for (int j = i + 1; j < n; ++j) {
         tensor.set(RealScalar.ONE, index, i, j);
-        tensor.set(RealScalar.ONE.negate(), index, j, i);
+        tensor.set(RealScalar.MINUS_ONE, index, j, i);
         ++index;
         tensor.set(Complex.I, index, i, j);
         tensor.set(Complex.I, index, j, i);

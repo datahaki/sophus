@@ -72,7 +72,7 @@ class GrManifoldTest {
     TangentSpace exponential = grassmannian.tangentSpace(p);
     assumeFalse(ThrowQ.of(() -> exponential.log(q)));
     ScalarTensorFunction stf = GrManifold.INSTANCE.curve(p, q);
-    Tensor mir1 = stf.apply(RealScalar.ONE.negate()); // <- has thrown an exception in the past
+    Tensor mir1 = stf.apply(RealScalar.MINUS_ONE); // <- has thrown an exception in the past
     // GrExponential exp_p = new GrExponential(p);
     Tensor mir2 = GrManifold.INSTANCE.flip(p, q);
     Chop._08.requireClose(mir1, mir2);

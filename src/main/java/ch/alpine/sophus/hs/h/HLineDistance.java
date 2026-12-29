@@ -35,7 +35,7 @@ public enum HLineDistance implements LineDistance {
       HWeierstrassCoordinate pw = new HWeierstrassCoordinate(p);
       HWeierstrassCoordinate qw = new HWeierstrassCoordinate(q);
       Tensor A = Tensors.of(pw.toPoint(), qw.toPoint());
-      Tensor d = Array.same(RealScalar.ONE, p.length()).append(RealScalar.ONE.negate());
+      Tensor d = Array.same(RealScalar.ONE, p.length()).append(RealScalar.MINUS_ONE);
       Tensor matrix = TensorMap.of(row -> Times.of(row, d), A);
       // Tensor diag = DiagonalMatrix.full(d);
       // Tensor matrix = A.dot(diag);

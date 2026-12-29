@@ -58,7 +58,7 @@ class Se2MatrixTest {
     Tensor tensor = Se2Matrix.flipY(5);
     ExactTensorQ.require(tensor);
     assertEquals(tensor, Tensors.fromString("{{1, 0, 0}, {0, -1, 5}, {0, 0, 1}}"));
-    assertEquals(Det.of(tensor), RealScalar.ONE.negate());
+    assertEquals(Det.of(tensor), RealScalar.MINUS_ONE);
   }
 
   @Test

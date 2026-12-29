@@ -103,7 +103,7 @@ public enum Se2Matrix {
   public static Tensor flipY(int height) {
     return Tensors.matrix(new Scalar[][] { //
         { RealScalar.ONE, RealScalar.ZERO, RealScalar.ZERO }, //
-        { RealScalar.ZERO, RealScalar.ONE.negate(), RealScalar.of(height) }, //
+        { RealScalar.ZERO, RealScalar.MINUS_ONE, RealScalar.of(height) }, //
         { RealScalar.ZERO, RealScalar.ZERO, RealScalar.ONE }, //
     });
   }
