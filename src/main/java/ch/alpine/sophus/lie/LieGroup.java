@@ -3,8 +3,8 @@ package ch.alpine.sophus.lie;
 
 import ch.alpine.sophus.hs.HomogeneousSpace;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.api.GroupInterface;
 import ch.alpine.tensor.api.TensorUnaryOperator;
+import ch.alpine.tensor.grp.GroupInterface;
 
 /** interface maps tensor coordinate to an element of a lie group
  * 

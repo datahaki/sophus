@@ -6,8 +6,8 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.chq.AffineVectorQ;
+import ch.alpine.tensor.grp.Permute;
 import ch.alpine.tensor.lie.Permutations;
-import ch.alpine.tensor.pdf.Permute;
 import ch.alpine.tensor.sca.Chop;
 
 public record BiinvariantMeanQ(BiinvariantMean biinvariantMean, Chop chop) {
