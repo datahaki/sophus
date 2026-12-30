@@ -11,8 +11,6 @@ import ch.alpine.tensor.lie.TensorProduct;
 import ch.alpine.tensor.mat.IdentityMatrix;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.nrm.Vector2Norm;
-import ch.alpine.tensor.sca.Clips;
-import ch.alpine.tensor.sca.tri.ArcSin;
 
 /** distance between line spanned by p and q on S^n and point r on S^n */
 public enum SnLineDistance implements LineDistance {
@@ -36,7 +34,7 @@ public enum SnLineDistance implements LineDistance {
 
     @Override // from TensorNorm
     public Scalar distance(Tensor r) {
-      return ArcSin.FUNCTION.apply(Clips.unit().apply(Vector2Norm.of(m.dot(r))));
+      return StaticHelper.distance(m, r);
     }
   }
 }
