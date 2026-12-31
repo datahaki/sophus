@@ -10,6 +10,7 @@ import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.lie.TensorProduct;
 import ch.alpine.tensor.mat.IdentityMatrix;
+import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.nrm.Vector2Norm;
 import ch.alpine.tensor.red.Min;
 import ch.alpine.tensor.sca.Sign;
@@ -36,7 +37,8 @@ public enum SnSegmentDistance implements LineDistance {
       Tensor idPp = IdentityMatrix.of(p.length()).subtract(TensorProduct.of(p, p));
       Tensor qOrthP = idPp.dot(q);
       Scalar qOrthNorm = Vector2Norm.of(qOrthP);
-      if (degenerate = Scalars.isZero(qOrthNorm)) {
+      
+      if (degenerate = Tolerance.CHOP.isZero(qOrthNorm)) {
         m = null;
         normalAtP = null;
         normalAtQ = null;
