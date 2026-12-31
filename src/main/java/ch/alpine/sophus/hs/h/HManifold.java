@@ -42,6 +42,12 @@ public class HManifold implements HomogeneousSpace, MetricManifold, Serializable
   public TangentSpace tangentSpace(Tensor p) {
     return new HTangentSpace(p);
   }
+  // @Override
+  // public Scalar distance(Tensor p, Tensor q) {
+  // // MetricManifold.super.distance(p, q);
+  // Scalar coshDist = LBilinearForm.INSTANCE.formEval(p, q).negate();
+  // return ArcCosh.FUNCTION.apply(Max.of(RealScalar.ONE, coshDist));
+  // }
 
   @Override // from HomogeneousSpace
   public HsTransport hsTransport() {

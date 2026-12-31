@@ -11,6 +11,7 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.red.Max;
 import ch.alpine.tensor.red.Min;
+import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.Sign;
 import ch.alpine.tensor.sca.tri.ArcCosh;
@@ -27,7 +28,7 @@ public enum HSegmentDistance implements LineDistance {
   }
 
   private static final class SegmentDistanceImpl implements TensorDistance, Serializable {
-    private static final Scalar BOUND = RealScalar.ONE.subtract(RealScalar.of(1e-12));
+    private static final Clip BOUND = Clips.absolute(1 - 1e-12);
     private final Tensor u;
     private final Tensor v;
     private final Tensor ePQ;
@@ -64,8 +65,8 @@ public enum HSegmentDistance implements LineDistance {
       Scalar alpha = LBilinearForm.INSTANCE.formEval(w, u).negate();
       if (Sign.isNegativeOrZero(alpha))
         return Min.of(hyperbolicDistance(w, u), hyperbolicDistance(w, v));
-      Scalar ratio = Clips.interval(BOUND.negate(), BOUND).apply(LBilinearForm.INSTANCE.formEval(w, ePQ).divide(alpha));
-      Scalar s = Clips.interval(RealScalar.ZERO, length).apply(ArcTanh.FUNCTION.apply(ratio));
+      Scalar ratio = BOUND.apply(LBilinearForm.INSTANCE.formEval(w, ePQ).divide(alpha));
+      Scalar s = Clips.positive(length).apply(ArcTanh.FUNCTION.apply(ratio));
       return hyperbolicDistance(w, pointAt(s));
     }
   }

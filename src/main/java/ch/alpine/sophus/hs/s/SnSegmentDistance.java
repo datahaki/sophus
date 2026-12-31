@@ -6,7 +6,6 @@ import java.io.Serializable;
 import ch.alpine.sophus.api.LineDistance;
 import ch.alpine.sophus.api.TensorDistance;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.lie.TensorProduct;
 import ch.alpine.tensor.mat.IdentityMatrix;
@@ -37,7 +36,6 @@ public enum SnSegmentDistance implements LineDistance {
       Tensor idPp = IdentityMatrix.of(p.length()).subtract(TensorProduct.of(p, p));
       Tensor qOrthP = idPp.dot(q);
       Scalar qOrthNorm = Vector2Norm.of(qOrthP);
-      
       if (degenerate = Tolerance.CHOP.isZero(qOrthNorm)) {
         m = null;
         normalAtP = null;
