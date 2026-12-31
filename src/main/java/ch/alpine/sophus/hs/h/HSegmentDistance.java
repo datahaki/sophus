@@ -1,3 +1,4 @@
+// code by gemini
 package ch.alpine.sophus.hs.h;
 
 import java.io.Serializable;
@@ -6,12 +7,14 @@ import ch.alpine.sophus.api.LineDistance;
 import ch.alpine.sophus.api.TensorDistance;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.red.Max;
+import ch.alpine.tensor.red.Min;
+import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.Sign;
 import ch.alpine.tensor.sca.tri.ArcCosh;
+import ch.alpine.tensor.sca.tri.ArcTanh;
 import ch.alpine.tensor.sca.tri.Cosh;
 import ch.alpine.tensor.sca.tri.Sinh;
 
@@ -24,20 +27,24 @@ public enum HSegmentDistance implements LineDistance {
   }
 
   private static final class SegmentDistanceImpl implements TensorDistance, Serializable {
+    private static final Scalar BOUND = RealScalar.ONE.subtract(RealScalar.of(1e-12));
     private final Tensor u;
     private final Tensor v;
+    private final Tensor ePQ;
     private final Scalar length;
     private final boolean degenerate;
-    private final TensorDistance lineDistance;
 
     SegmentDistanceImpl(Tensor p, Tensor q) {
-      HWeierstrassCoordinate pw = new HWeierstrassCoordinate(p);
-      HWeierstrassCoordinate qw = new HWeierstrassCoordinate(q);
-      u = pw.toPoint();
-      v = qw.toPoint();
+      u = new HWeierstrassCoordinate(p).toPoint();
+      v = new HWeierstrassCoordinate(q).toPoint();
       length = hyperbolicDistance(u, v);
-      degenerate = Scalars.isZero(length) || Tolerance.CHOP.isZero(length);
-      lineDistance = degenerate ? null : HLineDistance.INSTANCE.distanceToLine(p, q);
+      degenerate = Tolerance.CHOP.isZero(length);
+      if (degenerate)
+        ePQ = null;
+      else {
+        Scalar uv = LBilinearForm.INSTANCE.formEval(u, v);
+        ePQ = v.add(u.multiply(uv)).divide(Sinh.FUNCTION.apply(length));
+      }
     }
 
     private static Scalar hyperbolicDistance(Tensor a, Tensor b) {
@@ -45,31 +52,21 @@ public enum HSegmentDistance implements LineDistance {
       return ArcCosh.FUNCTION.apply(Max.of(RealScalar.ONE, coshDist));
     }
 
+    private Tensor pointAt(Scalar s) {
+      return u.multiply(Cosh.FUNCTION.apply(s)).add(ePQ.multiply(Sinh.FUNCTION.apply(s)));
+    }
+
     @Override // from TensorNorm
     public Scalar distance(Tensor r) {
-      HWeierstrassCoordinate rw = new HWeierstrassCoordinate(r);
-      Tensor w = rw.toPoint();
+      Tensor w = new HWeierstrassCoordinate(r).toPoint();
       if (degenerate)
         return hyperbolicDistance(w, u);
-      Scalar du = hyperbolicDistance(w, u);
-      Scalar dv = hyperbolicDistance(w, v);
-      // Hyperbolic projection coordinate along geodesic from u to v:
-      // cosh(dv) = cosh(du)*cosh(L) - sinh(du)*sinh(L)*cos(angle)
-      Scalar coshL = Cosh.FUNCTION.apply(length);
-      Scalar sinhL = Sinh.FUNCTION.apply(length);
-      Scalar coshDu = Cosh.FUNCTION.apply(du);
-      Scalar coshDv = Cosh.FUNCTION.apply(dv);
-      if (Scalars.isZero(Sinh.FUNCTION.apply(du)))
-        return du;
-      Scalar sinhDu = Sinh.FUNCTION.apply(du);
-      // Projection of w onto ray u -> v (hyperbolic law of cosines)
-      Scalar cosAngle = coshDu.multiply(coshL).subtract(coshDv).divide(sinhDu.multiply(sinhL));
-      Scalar proj = du.multiply(cosAngle);
-      if (Sign.isNegativeOrZero(proj))
-        return du;
-      if (Scalars.lessThan(length, proj))
-        return dv;
-      return lineDistance.distance(r);
+      Scalar alpha = LBilinearForm.INSTANCE.formEval(w, u).negate();
+      if (Sign.isNegativeOrZero(alpha))
+        return Min.of(hyperbolicDistance(w, u), hyperbolicDistance(w, v));
+      Scalar ratio = Clips.interval(BOUND.negate(), BOUND).apply(LBilinearForm.INSTANCE.formEval(w, ePQ).divide(alpha));
+      Scalar s = Clips.interval(RealScalar.ZERO, length).apply(ArcTanh.FUNCTION.apply(ratio));
+      return hyperbolicDistance(w, pointAt(s));
     }
   }
 }

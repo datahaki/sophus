@@ -16,7 +16,6 @@ import ch.alpine.tensor.mat.NullSpace;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.nrm.Vector2Norm;
 import ch.alpine.tensor.red.Times;
-import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.tri.ArcSinh;
 
 /** distance between line spanned by p and q on S^n and point r on S^n */
@@ -55,7 +54,7 @@ public enum HLineDistance implements LineDistance {
       HWeierstrassCoordinate rw = new HWeierstrassCoordinate(r);
       Tensor rx = rw.toPoint();
       Tensor vec = TensorMap.of(n -> LBilinearForm.INSTANCE.formEval(n, rx), m);
-      return ArcSinh.FUNCTION.apply(Clips.unit().apply(Vector2Norm.of(vec)));
+      return ArcSinh.FUNCTION.apply(Vector2Norm.of(vec));
     }
   }
 }
