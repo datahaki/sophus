@@ -137,12 +137,12 @@ class BallRandomSampleTest {
 
   @Test
   void testRadiusNegative2Fail() {
-    assertThrows(Exception.class, () -> BallRandomSample.of(Tensors.vector(1, 2), RealScalar.MINUS_ONE));
+    assertThrows(Exception.class, () -> BallRandomSample.of(Tensors.vector(1, 2), RealScalar.NEGATIVE_ONE));
   }
 
   @Test
   void testRadiusNegative3Fail() {
-    assertThrows(Exception.class, () -> BallRandomSample.of(Tensors.vector(1, 2, 3), RealScalar.MINUS_ONE));
+    assertThrows(Exception.class, () -> BallRandomSample.of(Tensors.vector(1, 2, 3), RealScalar.NEGATIVE_ONE));
   }
 
   @Test

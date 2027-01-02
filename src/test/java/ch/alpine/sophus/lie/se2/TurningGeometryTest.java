@@ -30,7 +30,7 @@ class TurningGeometryTest {
   @Test
   void test45neg() {
     Optional<Scalar> offsetY = TurningGeometry.offset_y(RealScalar.ONE, RealScalar.of(-Math.PI / 4));
-    Chop._10.requireClose(offsetY.orElseThrow(), RealScalar.MINUS_ONE);
+    Chop._10.requireClose(offsetY.orElseThrow(), RealScalar.NEGATIVE_ONE);
   }
 
   @Test

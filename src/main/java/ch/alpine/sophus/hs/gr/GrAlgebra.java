@@ -25,14 +25,14 @@ public enum GrAlgebra {
     for (int i = 0; i < k; ++i)
       for (int j = k; j < n; ++j) {
         tensor.set(RealScalar.ONE, index, i, j);
-        tensor.set(RealScalar.MINUS_ONE, index, j, i);
+        tensor.set(RealScalar.NEGATIVE_ONE, index, j, i);
         ++index;
       }
     for (int i = 0; i < n; ++i)
       for (int j = i + 1; j < n; ++j)
         if (k <= i || j < k) {
           tensor.set(RealScalar.ONE, index, i, j);
-          tensor.set(RealScalar.MINUS_ONE, index, j, i);
+          tensor.set(RealScalar.NEGATIVE_ONE, index, j, i);
           ++index;
         }
     return tensor;

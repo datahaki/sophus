@@ -51,7 +51,7 @@ class RnGroupTest {
 
   @Test
   void testSimple2() {
-    Tensor actual = RGroup.INSTANCE.split(Tensors.vector(10, 1), Tensors.vector(11, 0), RealScalar.MINUS_ONE);
+    Tensor actual = RGroup.INSTANCE.split(Tensors.vector(10, 1), Tensors.vector(11, 0), RealScalar.NEGATIVE_ONE);
     ExactTensorQ.require(actual);
     assertEquals(Tensors.vector(9, 2), actual);
   }
